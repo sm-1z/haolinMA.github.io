@@ -1,0 +1,35 @@
+name: Auto Unzip and Overwrite
+
+on:
+  push:
+    paths:
+      - '**/*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract zip files and overwrite
+        run: |
+          shopt -s nullglob globstar
+          for zipfile in **/*.zip; do
+            dir="$(dirname "$zipfile")"
+            unzip -o "$zipfile" -d "$dir"
+            rm -f "$zipfile"
+          done
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto extract and overwrite zip files"
+            git push
+          fi
