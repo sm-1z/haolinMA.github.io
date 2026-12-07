@@ -19,15 +19,34 @@ jobs:
         run: |
           shopt -s nullglob globstar
           for zipfile in **/*.zip; do
-            dir="$(dirname "$zipfile")"
-            unzip -o "$zipfile" -d "$dir"
+            target_dir="$(dirname "$zipfile")"
+            tmp_dir="$(mktemp -d)"
+
+            unzip -q -o "$zipfile" -d "$tmp_dir"
+
+            # 统计临时目录顶层条目数量
+            entries=("$tmp_dir"/* "$tmp_dir"/.[!.]* "$tmp_dir"/..?*)
+            valid_entries=()
+            for e in "${entries[@]}"; do
+              [ -e "$e" ] && valid_entries+=("$e")
+            done
+
+            if [ "${#valid_entries[@]}" -eq 1 ] && [ -d "${valid_entries[0]}" ]; then
+              # 压缩包内只有单个顶层目录：将其内部内容合并覆盖到目标目录
+              cp -rf "${valid_entries[0]}"/. "$target_dir"/
+            else
+              # 压缩包内直接是多个文件或目录：直接合并覆盖到目标目录
+              cp -rf "$tmp_dir"/. "$target_dir"/
+            fi
+
+            rm -rf "$tmp_dir"
             rm -f "$zipfile"
           done
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --staged --quiet; then
             git commit -m "chore: auto extract and overwrite zip files"
