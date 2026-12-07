@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Haolin Ma">
+  <meta name="description" content="马浩林 Haolin Ma · 具身基座模型数据工程师（运动控制背景）：人体动作数据引擎、物理可行性、实时交互式人形足球运动控制与 System 2 个人探索">
+  <title>马浩林 Haolin Ma · 具身基座模型数据工程师</title>
+  <style>
+:root{--paper:#F7F2E8;--card:#FCFAF5;--ink:#26292E;--muted:#7A7368;--accent:#1F3A5F;--accent2:#B5562B;--hair:#E2D8C6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(247,242,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--hair)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--accent);margin-right:auto}nav a{text-decoration:none;color:var(--ink);font-size:14px}nav a:hover{color:var(--accent2)}
+.hero{padding:72px 0 36px}.hero .wrap{display:grid;grid-template-columns:1fr 150px;gap:32px;align-items:center}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent2);font-weight:600}
+.hero h1{margin:8px 0 4px;font-size:44px;line-height:1.2}.hero .title{font-size:20px;color:var(--accent);margin:0}
+.hero .one{font-size:17px;color:#4A4A4A;max-width:760px;margin:14px 0 0}
+.hero img{width:150px;height:175px;object-fit:cover;border-radius:10px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.hero-stats div{background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:14px 16px}
+.hero-stats b{display:block;font-size:24px;color:var(--accent)}.hero-stats span{font-size:13px;color:var(--muted)}
+.contact{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.sec{padding:40px 0}.sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
+.snum{font-size:34px;font-weight:700;color:var(--accent2);line-height:1}
+.sec-head h2{margin:0;font-size:28px;color:var(--accent)}.sec-head p{margin:6px 0 0;color:#555;max-width:860px}
+.gap{font-size:13px;font-weight:600;color:var(--accent2);border:1px solid var(--accent2);border-radius:20px;padding:1px 10px;margin-left:12px;vertical-align:middle}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mini-h{margin:0 0 10px;font-size:16px;color:var(--accent)}.mini-h em{font-style:normal;font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
+.pyr{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:9px 14px;margin:0 auto 8px}
+.pyr0{width:100%}.pyr1{width:92%}.pyr2{width:84%}.pyr3{width:76%}
+.pyr-name b{display:block;font-size:15px}.pyr-name span{font-size:12.5px;color:var(--muted)}
+.cov{font-size:12.5px;border-radius:6px;padding:2px 8px;text-decoration:none;text-align:right;max-width:52%}
+.cov.full{background:var(--accent);color:#fff}.cov.part{background:#DCE3EC;color:var(--accent)}.cov.none{border:1px dashed var(--muted);color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.chain .node{flex:1 1 28%}
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.node{background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--ink)}
+.node:hover{border-color:var(--accent)}.node i{font-style:normal;color:var(--accent2);font-weight:700;font-size:12px}
+.node b{display:block;font-size:14.5px;color:var(--accent)}.node span{font-size:12px;color:var(--muted)}
+.node.sink{background:var(--accent);border-color:var(--accent)}.node.sink b,.node.sink span,.node.sink i{color:#fff}
+.node.exp{background:#EFE7D8;border-color:var(--accent2)}.node.exp i{color:var(--accent2)}.node.exp b{color:var(--accent)}
+.arrow{align-self:center;color:var(--accent2);font-size:16px;text-align:center}
+.proj{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:22px 24px;margin-bottom:18px;scroll-margin-top:64px}
+.proj header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pnum{font-weight:700;color:var(--accent2);margin-right:8px}.proj h3{margin:0;font-size:21px}
+.role{font-size:13px;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:0 10px}
+.plead{margin:8px 0 12px;color:#444}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 14px}
+.stats div{border-left:3px solid var(--accent2);padding:2px 10px}.stats b{display:block;font-size:20px;color:var(--accent)}.stats span{font-size:12.5px;color:var(--muted)}
+.pbody{display:grid;grid-template-columns:4fr 7fr;gap:24px;align-items:start}.pbody.solo{grid-template-columns:1fr}
+.ptext ul{margin:0;padding-left:1.1em}.ptext li{margin:6px 0}.ptext strong{color:var(--accent)}
+.links{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}.ext{font-size:14px}
+.media{display:grid;gap:10px}.media.one{grid-template-columns:1fr}.media.grid2{grid-template-columns:1fr 1fr}.media.grid3{grid-template-columns:repeat(3,1fr)}
+.media.grid2 .wide{grid-column:1/-1}
+.media.vis{grid-template-columns:3fr 2fr;align-items:start}
+.vid{margin:0;background:#fff;border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+.vid video,.vid img{display:block;width:100%;height:auto;background:#eee}
+.vid.tall video{aspect-ratio:9/16;object-fit:cover}
+.vid figcaption{font-size:12.5px;color:var(--muted);padding:4px 10px}
+.legend{font-size:13px;color:var(--muted);margin:0}
+.subhead{margin:26px 0 2px;font-size:19px}.sublead{margin:0 0 12px;color:#555}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:18px}
+.mini h3{margin:0 0 6px;font-size:17px;color:var(--accent)}.mini p{margin:0 0 10px;font-size:14.5px;color:#444}
+.mini .vid.tall video{max-height:360px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about .box{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:18px 20px}
+.about h3{margin:0 0 8px;color:var(--accent);font-size:17px}.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#EFE7D8;border-radius:6px;padding:1px 9px;font-size:13.5px}.chiprow{margin:6px 0}.chiprow em{font-style:normal;color:var(--muted);font-size:13px;margin-right:8px}
+footer{padding:36px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero img{order:-1}.hero-stats{grid-template-columns:repeat(2,1fr)}
+.sys,.bridge,.pbody,.about,.minis,.media.vis,.media.grid2{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.chain .arrow{display:none}.pyr{width:100%!important}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+  <nav><div class="wrap"><b>马浩林 Haolin Ma</b><a href="#system">链路</a><a href="#collect">采集</a><a href="#embodiment">跨本体</a><a href="#physics">物理可执行</a><a href="#language">语言</a><a href="#quality">质量检验</a><a href="#format">格式</a><a href="#motion">运动控制</a><a href="#explore">个人探索</a><a href="#about">关于</a></div></nav>
+  <header class="hero"><div class="wrap">
+    <div>
+      <div class="kicker">EMBODIED DATA · MOTION CONTROL · PERSONAL EXPLORATION</div>
+      <h1>马浩林 Haolin Ma</h1>
+      <p class="title">具身基座模型数据工程师 · 运动控制背景</p>
+      <p class="one">把人类动作变成机器人可执行、模型能学好的数据：多源采集 → 跨本体重定向 → 物理可执行 → 语言标注 → 质量评测与标准格式；以运动控制全栈闭环（实时人球联合生成、全身模仿与遥操作控制）夯实物理底座，并在个人探索中实证 System 2 自主技能自举。</p>
+      <div class="hero-stats">
+        <div><b>1,535 h</b><span>机器人动作数据（22.2 万条）</span></div>
+        <div><b>0.6 ms</b><span>C++ 实时重定向单帧延迟</span></div>
+        <div><b>33 ms / 3.5 cm</b><span>实时人球生成 / 闭环触球精度</span></div>
+        <div><b>10+</b><span>跨本体机型适配</span></div>
+      </div>
+      <div class="contact"><a href="mailto:ma207185099@gmail.com">ma207185099@gmail.com</a>
+        <a href="https://github.com/sm-1z" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=cLQdZUwAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></div>
+    </div>
+    <img src="media/photo.jpg" alt="马浩林">
+  </div></header>
+
+  <section class="sec" id="system">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">00</span><div><h2>具身基座模型需要什么数据</h2><p>具身基座模型与全身控制需要<b>视觉 + 语言 + 机器人可执行动作</b>对齐的数据。现方向深耕具身数据全链路（01–06）；<b>运动控制项目（07）</b>夯实人-物交互与真机闭环底座并回流过渡轨迹，<b>个人探索项目（08）</b>从 System 2 视角实证中层技能自举接口。</p></div></div>
+      <div class="sys">
+        <div><h3 class="mini-h">数据从哪来 <em>越往上量越大，越往下越贴近闭环执行</em></h3><div class="pyr pyr0"><div class="pyr-name"><b>互联网 / 人类视频</b><span>量最大，语义最丰富；缺精确动作与本体</span></div><a class="cov part" href="#p-video">1.2 双指标漏斗 · 视觉模仿真机</a></div><div class="pyr pyr1"><div class="pyr-name"><b>人体动捕</b><span>全身动作精确；缺机器人本体与交互切换过渡</span></div><a class="cov full" href="#p-mocap">1.1 27 个数据源 · 22.2 万条</a></div><div class="pyr pyr2"><div class="pyr-name"><b>闭环仿真 / 合成过渡</b><span>补齐模态切换、人-物耦合与失稳恢复分布</span></div><a class="cov part" href="#p-soccer">7.1 足球控制闭环 · 465 条过渡飞轮</a></div><div class="pyr pyr3"><div class="pyr-name"><b>真机遥操作</b><span>最对口，自带多模态与同步意图；成本最高</span></div><a class="cov full" href="#collect">1.3 VR 全身遥操 · 手套 · 延迟定位</a></div>
+          <p class="note">深色：现方向核心生产模块 · 浅色：评测实验与运动控制闭环回流</p></div>
+        <div><h3 class="mini-h">现方向数据链路与上下游衔接</h3><div class="chain"><a class="node" href="#collect"><i>01</i><b>多源采集</b><span>量的来源</span></a><span class="arrow">→</span><a class="node" href="#embodiment"><i>02</i><b>跨本体统一</b><span>本体缺口</span></a><span class="arrow">→</span><a class="node" href="#physics"><i>03</i><b>物理可执行</b><span>物理缺口</span></a><span class="arrow">→</span><a class="node" href="#language"><i>04</i><b>语言对齐</b><span>语义缺口</span></a><span class="arrow">→</span><a class="node" href="#quality"><i>05</i><b>质量检验</b><span>回归量尺</span></a><span class="arrow">→</span><a class="node" href="#format"><i>06</i><b>标准格式</b><span>生态交付</span></a></div>
+          <div class="bridge">
+            <a class="node sink" href="#motion"><i>07 · 运动控制底座</i><b>人形实时交互足球 · 舞蹈真机 · 遥操控制</b><span>检验数据闭环可用性，反哺 465 条切换过渡轨迹</span></a>
+            <a class="node exp" href="#explore"><i>08 · 个人独立探索</i><b>在线大模型作为 System 2 · 自主技能自举</b><span>210 工位写字楼三级闭环，步数 96→12、开销降 6–20×</span></a>
+          </div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="collect">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">01</span><div><h2>多源采集：数据金字塔<span class="gap">现方向 · 量的来源</span></h2><p>规模来自上层的人体动捕与人类视频，最对口的多模态数据来自底层的真机遥操作——三类真实采集源统一进入同一条生产线。</p></div></div>
+      
+      <article class="proj" id="p-mocap">
+        <header><span class="pnum">1.1</span><h3>人体动捕 → 机器人动作：规模化生产</h3><span class="role">核心负责人</span></header>
+        <p class="plead">把自采、公开、采购三类人体动作数据接进同一条生产线，统一骨架、重定向、质检后规模化产出机器人动作数据，供全身控制与基座模型训练。</p>
+        <div class="stats"><div><b>27</b><span>数据源</span></div><div><b>22.2 万条</b><span>重定向产出</span></div><div><b>1,535 h</b><span>切片后机器人动作</span></div><div><b>97.5%</b><span>重定向成功率</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>规模：</strong>自采 942 h（10 个数据集）、公开 529 h（11 个）、采购与其他 65 h（6 个）；时长按切片后帧数 ÷ 50 Hz 计算。</li><li><strong>统一格式：</strong>19 种来源先统一成同一套 78 关节人体骨架，再进入重定向，接入新数据源不改下游。</li><li><strong>全流程：</strong>上传 → 预处理 → 重定向 → 质量评估 → 下载全流程打通；定位大数据集内存溢出，并行任务数 32 → 8 后稳定跑完全量。</li></ul></div>
+          <div class="media one"><figure class="vid wide"><video src="media/data_wall.mp4" poster="media/data_wall.jpg" muted loop playsinline preload="none"></video><figcaption>重定向后的动作样例：16 种不同运动类型（公开数据集 BONES-SEED），均通过物理过滤</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="proj" id="p-video">
+        <header><span class="pnum">1.2</span><h3>视频数据源：双指标漏斗与真机视觉模仿</h3><span class="role">实验独立负责 · 真机算法侧</span></header>
+        <p class="plead">视频是规模最大的潜在来源。一方面对照评估“单目视频 → 机器人动作”链路的真实质量，另一方面把实时视觉模仿做上真机。</p>
+        <div class="stats"><div><b>39 段</b><span>公开舞蹈视频（AIST）</span></div><div><b>44% vs 26%</b><span>物理通过率：视频 vs 多视角对照</span></div><div><b>53 mm</b><span>人体姿态误差 PA-MPJPE</span></div><div><b>2 款</b><span>人形完成视觉模仿真机闭环</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>漏斗评估：</strong>单目人体估计（GVHMR）→ 重定向 → 物理过滤，以同一片段的多视角拟合走同一流程作对照；时间对齐投影误差中位 5.5 像素。</li><li><strong>发现：</strong>视频路径物理通过率反而更高，但重定向后关节角与对照相差 13°：单目估计把夸张动作“平均化”，物理可行不等于动作保真。</li><li><strong>真机：</strong>实时视觉姿态 → 实时重定向 → 机器人控制，完成仿真、编包与上机闭环，修复碰撞问题并输出双手精度与延迟测试报告。</li></ul></div>
+          <div class="media vis"><figure class="vid wide"><video src="media/vis_l03_real.mp4" poster="media/vis_l03_real.jpg" muted loop playsinline preload="none"></video><figcaption>相机看人、机器人实时模仿</figcaption></figure><figure class="vid tall"><video src="media/vis_l01_real.mp4" poster="media/vis_l01_real.jpg" muted loop playsinline preload="none"></video><figcaption>半身视觉模仿真机</figcaption></figure></div>
+        </div>
+      </article>
+      <h3 class="subhead"><span class="pnum">1.3</span>真机遥操作数采</h3>
+      <p class="sublead">最对口但最贵的一层：采集链路要稳定、安全、时间对齐。</p><div class="minis"><article class="mini"><h3>VR 全身遥操作产品化</h3><p>多条产品线的 VR 全身遥操作发版与交付；增量遥操作防跳变、摘头显误触发等采集安全问题闭环，支撑 VLA 数据采集与客户部署。</p><figure class="vid tall"><video src="media/tele_pico.mp4" poster="media/tele_pico.jpg" muted loop playsinline preload="none"></video><figcaption>VR 全身遥操作</figcaption></figure></article><article class="mini"><h3>手套与灵巧手遥操作</h3><p>手柄 + 手套绑定方案与结构件迭代，打通 VR + 数据手套 + 灵巧手全链路，多款手套与灵巧手上机测试。</p><figure class="vid "><video src="media/tele_glove.mp4" poster="media/tele_glove.jpg" muted loop playsinline preload="none"></video><figcaption>手套驱动灵巧手</figcaption></figure></article><article class="mini"><h3>数采接口与延迟定位</h3><p>统一两条产品线的数采接口字段；定量定位动捕包积压、无线 100–300 ms 抖动、日志阻塞等延迟问题。</p><figure class="vid "><img src="media/teleop_latency.png" alt="采集延迟的定量分析" loading="lazy"><figcaption>采集延迟的定量分析</figcaption></figure></article></div>
+    </div>
+  </section>
+  <section class="sec" id="embodiment">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">02</span><div><h2>跨本体统一：人 → 机器人<span class="gap">现方向 · 本体缺口</span></h2><p>人的动作要翻译到不同尺寸、不同自由度的机器人身体上：既要快到能跑实时遥操作，又要覆盖多机型多数据源，接入新机型的成本还要低。</p></div></div>
+      
+      <article class="proj" id="p-engine">
+        <header><span class="pnum">2.1</span><h3>重定向引擎：C++ 实时化与多机型适配</h3><span class="role">负责人</span></header>
+        <p class="plead">接手重定向仓库后先删后改、模块解耦，再移植到 C++；同一套算法同时服务离线批量生产和实时遥操作，并持续扩展机型与数据源。</p>
+        <div class="stats"><div><b>8 → 0.6 ms</b><span>实时单帧（Python → C++）</span></div><div><b>2363 → 960</b><span>主类代码行数</span></div><div><b>10+</b><span>机型（人形 / 双足 / 轮足 / 轮滑）</span></div><div><b>12+</b><span>数据源与采集设备</span></div></div>
+        <div class="pbody solo">
+          <div class="ptext"><ul><li><strong>解耦重构：</strong>缩放、数据处理、机器人工具、约束拆为独立模块；帧率管线改为按输入帧率直接重定向；三个大版本以小测试集逐模块回归。</li><li><strong>C++ 移植：</strong>逐项对齐首帧预热、腰部缩放、局部 / 全局坐标、速度与加速度限制；定位两套物理库浮动基四元数约定差异；对比 4 套 IK + QP 求解器选定 osqp。</li><li><strong>多机型多数据源：</strong>覆盖光学 / 惯性动捕、VR、SMPL-X、视频 Pose3D、SOMA 等；解决欧拉角内外旋与万向锁、初始航向偏置、小尺寸机器人位移缩放等问题。</li></ul></div>
+          
+        </div>
+      </article>
+      <article class="proj" id="p-umr">
+        <header><span class="pnum">2.2</span><h3>表面点云对应重定向：新机型免人工映射</h3><span class="role">项目负责人 · 带实习生</span></header>
+        <p class="plead">逐机型手写骨骼映射表难以扩展。改为学习人机外表面点云的对应关系：每台机器人只训一次，任何数据源统一骨架后都能直接求解。</p>
+        <div class="stats"><div><b>96.4%</b><span>解剖一致性</span></div><div><b>19 → 1</b><span>来源统一为同一骨架</span></div><div><b>245 帧/s</b><span>批量求解（8 进程）</span></div><div><b>15–26 mm</b><span>点误差均值</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>方法：</strong>人体与机器人表面各采 576 个点，学习人机点云对应，再逐帧让配对点重合求关节角，最后做脚地对齐。</li><li><strong>我的角色：</strong>制定复现路线与任务拆分、指导求解实现并验收；亲自负责多源统一转换、SMPL-X 反解、对应关系预训练、评审工具与运行环境，并以兼容接口接入数据生产线。</li><li><strong>质量门槛：</strong>点误差均值超过 80 mm 或 p95 超过 120 mm 自动判失败；68 条楼梯片段 44 s 完成，IK 失败 0。</li></ul><div class="links"><a class="ext" href="https://arxiv.org/abs/2609.02134" target="_blank" rel="noreferrer">论文 arXiv:2609.02134 ↗</a></div></div>
+          <div class="media one"><figure class="vid wide"><video src="media/umr_grid.mp4" poster="media/umr_grid.jpg" muted loop playsinline preload="none"></video><figcaption>同一套模型：4 种数据源（列）× 3 款不同体型的机器人（行）</figcaption></figure><figure class="vid "><img src="media/umr_correspondence.png" alt="人机表面点云对应" loading="lazy"><figcaption>人机表面点云对应</figcaption></figure></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="physics">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">03</span><div><h2>物理可执行：从运动学到动力学<span class="gap">现方向 · 物理缺口</span></h2><p>运动学上“像人”不等于物理上做得出来。这一环把不可执行的动作筛出来、把地形动作补成动力学可行，并用可微世界模型跟踪高动态全身动作。</p></div></div>
+      
+      <article class="proj" id="p-filter">
+        <header><span class="pnum">3.1</span><h3>物理过滤与地形扩展：筛除不可行参考并补齐非平地接触</h3><span class="role">独立负责</span></header>
+        <p class="plead">一方面对公开重定向动作逐条做物理检查与仿真闭环验证；另一方面从动作反推楼梯几何并做接触隐式轨迹优化，生成动力学可行的地形动作库。</p>
+        <div class="stats"><div><b>85.4%</b><span>公开数据物理检查通过（抽样 6,000 条）</span></div><div><b>12.5% → 87.5%</b><span>楼梯动作动力学可行率</span></div><div><b>66 / 68</b><span>单段动作毫米级反推楼梯几何</span></div><div><b>10.1% / 3.0%</b><span>自穿透 / 物体消失悬空占比</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>过滤与规则修正：</strong>上下 50 cm 箱子、抱箱上台阶等因交互物体在重定向后消失而踩空跌倒；修正“坐/跪地身体贴地”的支撑判定消除 76 条误报，通过率由 84.5% 修正为 85.4%。</li><li><strong>地形重建与扩展：</strong>仅凭一条上下楼动作拟合台阶高、净深、边缘与级数；平地步态按接触切分并按踏面重规划落脚，经可微 MuJoCo 多重射击优化产出带接触力与力矩的数据。</li></ul><div class="links"><a class="ext" href="https://arxiv.org/abs/2609.31577" target="_blank" rel="noreferrer">Generate, Track, Improve · arXiv:2609.31577 ↗</a></div></div>
+          <div class="media grid2"><p class="legend wide">每段左：重定向输出（运动学参考）；右：物理跟踪器执行，画面变红表示跌倒</p><figure class="vid "><video src="media/phys_box_up.mp4" poster="media/phys_box_up.jpg" muted loop playsinline preload="none"></video><figcaption>上 50 cm 箱子（箱子已消失）</figcaption></figure><figure class="vid "><video src="media/phys_crate_up.mp4" poster="media/phys_crate_up.jpg" muted loop playsinline preload="none"></video><figcaption>抱箱上台阶</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="proj" id="p-supermimic">
+        <header><span class="pnum">3.2</span><h3>SuperMimic 移植：可微世界模型高难动作物理跟踪</h3><span class="role">独立负责</span></header>
+        <p class="plead">把可微世界模型 + 想象中反向传播的 SuperMimic 移植到自研人形，先分阶段证明移植正确，再挑战翻转、芭蕾、体操等高动态全身动作。</p>
+        <div class="stats"><div><b>2 → 14 / 14</b><span>高难动作跟到底（基线 → 移植版，每条取最佳 checkpoint）</span></div><div><b>12 / 14</b><span>通过质量门槛</span></div><div><b>12.9 mm</b><span>日常动作误差（基线 13.9）</span></div><div><b>4 h</b><span>云端 H100 复现</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>分阶段验证：</strong>先复现基线评测数字，再逐阶段放开：只训世界模型时 8 步开环误差中位 1.45 mm；日常动作从零训练 0 失败、误差 12.9 mm，优于基线。</li><li><strong>高难动作：</strong>14 条挥鞭转、后桥翻转、串翻、芭蕾、体操、侧翻：基线策略只跟到底 2 条；移植版续训后每条取最佳 checkpoint 全部跟到底，12 条通过质量门槛。</li><li><strong>云端复现：</strong>同一配置在云端 H100 上 4 小时训练，11 / 14 通过，可规模化用于动作物理转化。</li></ul><div class="links"><a class="ext" href="https://arxiv.org/abs/2610.28480" target="_blank" rel="noreferrer">SuperMimic · arXiv:2610.28480 ↗</a></div></div>
+          <div class="media grid2"><p class="legend wide">每格从左到右：参考动作 · 基线策略 · 移植版（基线在后桥翻转、体操上跌倒）</p><figure class="vid "><video src="media/sm_backbend.mp4" poster="media/sm_backbend.jpg" muted loop playsinline preload="none"></video><figcaption>后桥翻转</figcaption></figure><figure class="vid "><video src="media/sm_gymnastics.mp4" poster="media/sm_gymnastics.jpg" muted loop playsinline preload="none"></video><figcaption>体操</figcaption></figure><figure class="vid "><video src="media/sm_ballet.mp4" poster="media/sm_ballet.jpg" muted loop playsinline preload="none"></video><figcaption>芭蕾</figcaption></figure><figure class="vid "><video src="media/sm_fouette.mp4" poster="media/sm_fouette.jpg" muted loop playsinline preload="none"></video><figcaption>挥鞭转</figcaption></figure></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="language">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">04</span><div><h2>语言对齐：让 System 2 读得懂<span class="gap">现方向 · 语义缺口</span></h2><p>上层模型读的是语言：动作要有描述，长程遥操作任务要切出子任务与起止时刻。人工标最准但扩不开，我实测评估了本地视觉语言模型能接手多少。</p></div></div>
+      
+      <article class="proj" id="p-lang">
+        <header><span class="pnum">4.1</span><h3>VLM 自动标注：描述、审核与子任务时间轴切分</h3><span class="role">独立负责</span></header>
+        <p class="plead">评估本地 Qwen3-VL-8B 在动作描述生成、已有标签审核与遥操作长任务子任务切分上的真实能力边界。</p>
+        <div class="stats"><div><b>18%</b><span>生成描述检索前 10 命中（人工互查 99.5%）</span></div><div><b>52.5%</b><span>五选一标签审核（随机 20%）</span></div><div><b>9 / 9</b><span>遥操作子任务顺序正确</span></div><div><b>6 / 9</b><span>抓取时刻落在 VLM 区间内</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>生成 vs 审核：</strong>人工描述包含意图、交互物体与风格，重定向后物体消失导致纯肢体描述检索偏低；但判断已有标签是否匹配明显好于随机，适合做标签审核员。</li><li><strong>子任务切分：</strong>VLM 能给出正确的四步子任务顺序，但时间边界仅精确到整秒；工程上由 VLM 给语义顺序、灵巧手开合等本体信号吸附精确边界。</li></ul></div>
+          <div class="media one"><figure class="vid wide"><video src="media/lang_subtask.mp4" poster="media/lang_subtask.jpg" muted loop playsinline preload="none"></video><figcaption>遥操作头部相机：上条为 VLM 切出的子任务，下条为灵巧手合拢本体信号区间</figcaption></figure></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="quality">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">05</span><div><h2>质量量尺与下游检验<span class="gap">现方向 · 质量与回归</span></h2><p>数据好不好不能只看肉眼抽检，必须有可回归的几何物理量尺，并用真实训练实验检验静态清洗的作用边界。</p></div></div>
+      
+      <article class="proj" id="p-quality">
+        <header><span class="pnum">5.1</span><h3>约束感知重定向与跨版本质量量尺</h3><span class="role">负责人</span></header>
+        <p class="plead">从“跪地类动作效果差”的下游反馈出发，把自碰撞、多接触接地和关节跟踪做成硬约束，并建立跨版本可回归的质量基准。</p>
+        <div class="stats"><div><b>10 → 1 mm</b><span>自碰撞安全距离</span></div><div><b>4 × 80</b><span>机型 × 动作跨版本基准</span></div></div>
+        <div class="pbody solo">
+          <div class="ptext"><ul><li><strong>约束重构：</strong>按真实外形重建自碰撞模型；脚、膝、手自动选取接触点，解决跪地穿透、起身悬空和手撑不到地；修复膝部异常构型，显著降低肘腕误差。</li><li><strong>回归量尺：</strong>统一指标与阈值，新增脚滑、悬空、碰撞深度、加速度违例；跨版本基准支持冻结量尺重算与回归热力图。</li></ul></div>
+          
+        </div>
+      </article>
+      <article class="proj" id="p-ab">
+        <header><span class="pnum">5.2</span><h3>下游对照：静态过滤真的提升训练吗？</h3><span class="role">独立负责</span></header>
+        <p class="plead">用 2 小时公开数据（含约 12% 不可行动作）与仅保留可行动作的数据，各跑双随机种子在云端 H100 上训练物理跟踪器做严格对照。</p>
+        <div class="stats"><div><b>33.5 vs 35.0</b><span>未见可行动作失败条数 / 271（±8）</span></div><div><b>122.5 vs 128.5</b><span>难例集失败条数</span></div></div>
+        <div class="pbody solo">
+          <div class="ptext"><ul><li><strong>结论：</strong>小规模下可行动作表现差距在种子噪声内，过滤组在难例上反而略差——静态过滤的价值首先是数据质量核算，而真正决定在线闭环稳定性的往往是段间切换过渡分布（与 7.1 人形足球的跨代闭环诊断相互印证）。</li></ul></div>
+          
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="format">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">06</span><div><h2>标准格式与开放生态交付<span class="gap">现方向 · 工程缺口</span></h2><p>数据要能无损进入开放训练生态，接口正确性必须拿官方实现与真实多相机数据逐位验证。</p></div></div>
+      
+      <article class="proj" id="p-format">
+        <header><span class="pnum">6.1</span><h3>LeRobot v3.0 双向无损互通</h3><span class="role">独立负责</span></header>
+        <p class="plead">修复数据平台的 LeRobot 转换器：原实现仍按 v2.1 元数据读写，多个 episode 共用视频文件时画面错配，导出目录无法被官方加载。</p>
+        <div class="stats"><div><b>逐位一致</b><span>往返后经官方 LeRobotDataset 加载校验</span></div><div><b>3 类</b><span>修复缺陷：元数据、共用视频切分、导出规范</span></div></div>
+        <div class="pbody solo">
+          <div class="ptext"><ul><li><strong>修复：</strong>优先读取 v3.0 的 tasks / episodes parquet 元数据并向下兼容 v2.1；多 episode 共用 mp4 时按时间戳精准切分重编码；导出完整 v3.0 目录与分位数统计。</li><li><strong>验证：</strong>对官方写入器生成的共用视频数据集与 9 条双相机人形遥操作数据做完整往返校验，并沉淀标准数据集卡片与标签核查。</li></ul></div>
+          
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="motion">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">07</span><div><h2>运动控制：实时人-物交互、全身模仿与遥操作<span class="gap">运动控制项目 · 物理底座</span></h2><p>具身数据工作的物理根基：亲自做过毫秒级人球联合生成与全身混控、强化学习真机部署和遥操作控制器，才能准确洞察“离线训练好看 ≠ 闭环可用”的根源，并把闭环过渡数据反哺回训练。</p></div></div>
+      
+      <article class="proj" id="p-soccer">
+        <header><span class="pnum">7.1</span><h3>人形机器人实时交互式足球：人球联合生成与全身混控闭环</h3><span class="role">核心研发 · 运动控制</span></header>
+        <p class="plead">在 30 fps 零预知真人手柄操控下，让并联踝人形机器人在物理仿真中完成全向带球、急停变向与 13 类 / 16 连招花式过人，同时化解高维动态平衡、毫秒级离散触球与低延迟意图响应三重矛盾。</p>
+        <div class="stats"><div><b>32–36 ms</b><span>4 步 MaskGIT 单段生成 p50（预算 267 ms）</span></div><div><b>3.1–3.8 cm</b><span>物理闭环触球精度</span></div><div><b>465 条</b><span>闭环导出合成过渡轨迹反哺训练</span></div><div><b>813 例</b><span>配对统计评测 · 实测漏识/吞杆清零</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>三层解耦实时控制：</strong>上层 30 Hz 四模态状态机按球速突变 Δv 几何匹配检索关键帧库（1,990 条带球、323 条停球、61 条花式，Δv 匹配误差 0.23–0.89 → 0.07–0.10 m/s）→ 中层 4 步 MaskGIT 并行生成 65 帧全身姿态、根/球轨迹与触球标记，每 8 帧（267 ms）以解耦软锚点（位置拉回 40%、航向对齐 100%，花式摔倒 81→46）在线重锚定 → 底层 50 Hz 三分支编码器驱动并联踝 RL 策略与 500 Hz PD 闭环。</li><li><strong>「训练好看 ≠ 闭环可用」与过渡飞轮：</strong>发现纯动捕清洗版离线曲线更干净，但在 8 帧重锚定闭环中摔倒高出 1.5–3 倍——锁定“缺段间切换过渡（82% 摔倒在切换后 2 s 内）”与“97% 严苛几何硬终止扼杀摆臂自救”两大根因，从闭环导出并质检沉淀 465 条过渡轨迹反哺训练，配合窗口修订扰动使切换摔倒 49 → 20。</li><li><strong>非自证评测与操控清零：</strong>建立 813 例花式全衔接配对评测（McNemar 检验 + 四项几何触球还原度判据揪出空挥假阳性）与手柄确定性回放五维归因；经 8 轮修复，234 s 连续实测右摇杆连招漏识（21→0）、松杆狂奔（17.7 s→0）、吞摇杆（205.6 s→0）与临界抖动（11→0）全部清零，带球急停反推专项通过率 16/60 → 38/60（p&lt;1e-4）。</li></ul></div>
+          <div class="media grid2"><p class="legend wide">30 fps 真人手柄实时操控录屏（白模为物理机器人，蓝影为每 8 帧在线重锚定的人球联合生成参考）</p><figure class="vid wide"><video src="media/soccer_2.mp4" poster="media/soccer_2.jpg" muted loop playsinline preload="none"></video><figcaption>高速带球衔接多组花式过人：内切外拨、牛尾巴、拉球转身假动作、沉肩虚晃</figcaption></figure><figure class="vid "><video src="media/soccer_1.mp4" poster="media/soccer_1.jpg" muted loop playsinline preload="none"></video><figcaption>全向带球变向与 1.1–1.7 m/s 控球推进（触球误差 2–7 cm）</figcaption></figure><figure class="vid "><video src="media/soccer_3.mp4" poster="media/soccer_3.jpg" muted loop playsinline preload="none"></video><figcaption>双踩单车、牛尾巴连招与末尾松杆稳态停球</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="proj" id="p-dance">
+        <header><span class="pnum">7.2</span><h3>开源人形动作模仿与舞蹈真机部署</h3><span class="role">负责人 · 运动控制</span></header>
+        <p class="plead">基于 BeyondMimic 打通“动作数据 → 强化学习训练 → 策略导出 → 控制器部署 → 真机”，并完成代码与流程开源。</p>
+        <div class="stats"><div><b>5 支</b><span>舞蹈真机演示</span></div><div><b>开源</b><span>代码与全流程文档</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>全流程：</strong>训练、回放、PT → ONNX 导出与控制器部署工具化，仿真中按真实闭链建模并联踝腰机构，统一参考轨迹导出。</li><li><strong>真机与开源：</strong>修复头部不跟随等问题完成真机部署；完成开源代码审查、模型与数据授权并正式发布。</li></ul><div class="links"><a class="ext" href="https://github.com/HybridRobotics/whole_body_tracking" target="_blank" rel="noreferrer">BeyondMimic ↗</a></div></div>
+          <div class="media grid3"><figure class="vid tall"><video src="media/dance_1.mp4" poster="media/dance_1.jpg" muted loop playsinline preload="none"></video><figcaption>舞蹈 · 1</figcaption></figure><figure class="vid tall"><video src="media/dance_2.mp4" poster="media/dance_2.jpg" muted loop playsinline preload="none"></video><figcaption>舞蹈 · 2</figcaption></figure><figure class="vid tall"><video src="media/dance_3.mp4" poster="media/dance_3.jpg" muted loop playsinline preload="none"></video><figcaption>舞蹈 · 3</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="proj" id="p-teleop-ctrl">
+        <header><span class="pnum">7.3</span><h3>全身遥操作控制系统</h3><span class="role">算法负责人 · 运动控制</span></header>
+        <p class="plead">主导全身遥操作控制器与规划器梳理重构、多代码仓库整合及基础库统一，保障多条产品线的实时控制交付。</p>
+        <div class="stats"><div><b>3 大仓库</b><span>控制器与基础库整合</span></div><div><b>多产线</b><span>持续版本发版与现场交付</span></div></div>
+        <div class="pbody solo">
+          <div class="ptext"><ul><li><strong>架构重构：</strong>抽出机器人数据、参数化轨迹与微分 IK / 笛卡尔及关节规划基础库并统一接口，消除拆分模型依赖与话题硬编码。</li><li><strong>工程交付：</strong>拆分算法侧任务并带教新人，对接软件、客户端、手部、结构、预研与测试团队，建立真机回归测试清单并稳定交付多个大版本。</li></ul></div>
+          
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="explore">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">08</span><div><h2>个人探索：System 2 与底层控制的接口边界<span class="gap">个人独立探索</span></h2><p>业余自驱探索项目：站在具身数据与运动控制的交界向上追问——当在线大模型真正接上双足全身物理控制栈担当 System 2，它的能力边界在哪，又该如何从交互经验中自主沉淀中层技能？</p></div></div>
+      
+      <article class="proj" id="p-sys2">
+        <header><span class="pnum">8.1</span><h3>在线大模型作为 System 2：写字楼全身长程交互基准与自主技能自举</h3><span class="role">个人独立探索</span></header>
+        <p class="plead">摒弃“底座焊死平移”的失真简化，在 210 工位写字楼物理仿真中接入真实双足三级控制栈（System 2 大模型 → System 1 全身运动生成 → System 0 平衡跟踪），检验大模型在步态漂移与万向轮非刚性接触下的边界，并验证从少量轨迹自主总结中层技能。</p>
+        <div class="stats"><div><b>10 / 10</b><span>多椅防泄露盲测满额归位（0 违规接触）</span></div><div><b>96–152 → 12–15 步</b><span>自主总结技能库后决策步数</span></div><div><b>↓ 6–20×</b><span>思考耗时与 token 开销降幅</span></div><div><b>17 个</b><span>物理控制工具与安全契约</span></div></div>
+        <div class="pbody">
+          <div class="ptext"><ul><li><strong>微操边界实测：</strong>多椅盲测（10 桌 3 空位 + 干扰散椅，随机匿名编号防泄露）中，两款前沿大模型均在第 1–2 步零误差完成全局空位识别与跨桌借椅规划；但只给底层原语逐步推椅时，单回合高达 96–152 步、最高 205 万输入 token，且出现远伸前倾 35°–45° 失稳摔倒或推翻椅子。</li><li><strong>实时多层架构：</strong>构建 17 层高度实测身体包络 + 10 Hz 闭环导航、最大腰前倾角（≤25°）安全预检与部位级接触白名单；长动作后台异步执行 + 结束前低预算预推理 + 10 Hz 条件守护中断 + 高低推理预算多模态路由。</li><li><strong>轨迹复盘技能自举：</strong>模型仅在 4 个单椅练习回合后自主阅读轨迹日志、编写参数化 Python 闭环技能库（AST 沙箱受限运行，未见人工代码）；在未见过的多椅测试上两款模型均 10/10 归位、0 接触，步数与开销全面优于人工手写技能（12–15 步 vs 13–42 步）。</li></ul></div>
+          <div class="media one"><figure class="vid wide"><video src="media/sys2_chairs.mp4" poster="media/sys2_chairs.jpg" muted loop playsinline preload="none"></video><figcaption>个人探索 · 写字楼多椅盲测实时闭环（加速回放）：左为全局俯视（绿圈为空缺椅子位），右为跟拍；模型调用自主总结的技能库依次归位全部空位（10/10，0 接触）</figcaption></figure></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="snum">09</span><div><h2>关于</h2></div></div>
+      <div class="about">
+        <div class="box"><h3>经历</h3>
+          <p><strong>逐际动力 LimX Dynamics</strong> · 具身平台中心算法工程师（2025.07 至今）。现方向聚焦具身动作数据引擎与多模态数采链路；深耕运动控制（人形实时交互足球、全身遥操作控制、强化学习动作模仿真机部署），并在个人探索中研究在线大模型作为 System 2 的技能自举接口。</p>
+          <h3>教育</h3><p>北京航空航天大学 · 机械工程硕士（2022–2025）<br>北京航空航天大学 · 机器人工程学士（2018–2022）</p></div>
+        <div class="box"><h3>技能</h3><div class="chiprow"><em>数据</em><span class="chips"><span>多源动作数据统一</span><span>动作重定向</span><span>物理可行性过滤</span><span>闭环合成过渡飞轮</span><span>VLM 自动标注</span><span>LeRobot 数据格式</span></span></div><div class="chiprow"><em>控制与算法</em><span class="chips"><span>运动学 / 动力学</span><span>IK 与 QP 优化</span><span>MaskGIT 联合动作生成</span><span>强化学习动作模仿</span><span>可微世界模型</span><span>System 2 技能自举</span></span></div><div class="chiprow"><em>工程</em><span class="chips"><span>C++</span><span>Python</span><span>PyTorch</span><span>ROS / ROS 2</span><span>MuJoCo</span><span>Isaac Lab</span><span>Docker</span></span></div></div>
+      </div>
+    </div>
+  </section>
+  <footer>© 马浩林 Haolin Ma · ma207185099@gmail.com</footer>
+  <script>
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {threshold: .35});
+document.querySelectorAll('video').forEach(v => io.observe(v));
+</script>
+</body>
+</html>
